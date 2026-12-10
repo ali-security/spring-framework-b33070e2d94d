@@ -63,6 +63,9 @@ public class SpelParserConfiguration {
 	 * constructor which provides complete configuration control and the ability
 	 * to override global defaults per use case.
 	 * <p>Can also be configured via the {@link SpringProperties} mechanism.
+	 * <p><strong>WARNING</strong>: Enabling compilation for expressions from
+	 * untrusted sources removes the safety guards supported in interpreted mode.
+	 * @see org.springframework.expression.EvaluationContext#isCompilationSupported()
 	 */
 	public static final String SPRING_EXPRESSION_COMPILER_MODE_PROPERTY_NAME = "spring.expression.compiler.mode";
 
@@ -351,6 +354,10 @@ public class SpelParserConfiguration {
 	/**
 	 * Return the maximum number of operations permitted during SpEL expression
 	 * evaluation.
+	 * <p>This limit applies to the number of operations performed &mdash; for
+	 * example, operator evaluations, property accesses, method invocations,
+	 * and each element processed by the selection and projection operators.
+	 * It does not take into account the cost of an individual operation.
 	 * @since 6.2.19
 	 */
 	public int getMaximumOperations() {
